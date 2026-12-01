@@ -64,7 +64,7 @@ export default function AllJobs() {
                   {" | "}
                   <Link to={`/jobs/${job.jobId}/remove-model`}>Fjern model</Link>
                   {" | "}
-                  <Link to={`/jobs/${job.jobId}/expenses`}>Udgifter</Link>
+                  <Link to={`/jobs/expenses?jobId=${job.jobId}`}>Udgifter</Link>
                 </td>
               </tr>
             ))}
