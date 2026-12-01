@@ -1,15 +1,18 @@
 // User story: En manager kan se en liste af udgifter for et valgt job.
-// Jobbet kan vælges i dropdown, eller sendes med i url'en: /jobs/expenses?jobId=3
-// (så person 2 kan linke hertil fra listen over jobs).
+// Jobbet kan vælges i dropdown, eller komme fra url'en:
+//   /jobs/3/expenses   (link fra "Alle jobs")
+//   /jobs/expenses?jobId=3
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { getAllExpenses, getAllJobs, getModels } from "../services/expenseService";
 import { Card, EmptyState, Field, Loading, Message, PageHeader, Table } from "../components/ui";
 import { formatAmount, formatDate, fullName, jobLabel } from "../components/ui/format";
 
 export default function JobExpenses() {
-  const [params, setParams] = useSearchParams();
-  const jobId = params.get("jobId") ?? "";
+  const { jobId: routeJobId } = useParams();
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const jobId = routeJobId ?? params.get("jobId") ?? "";
   const [jobs, setJobs] = useState([]);
   const [models, setModels] = useState([]);
   const [expenses, setExpenses] = useState(null);
@@ -63,7 +66,7 @@ export default function JobExpenses() {
           label="Job"
           as="select"
           value={jobId}
-          onChange={(e) => setParams(e.target.value ? { jobId: e.target.value } : {})}
+          onChange={(e) => navigate(e.target.value ? `/jobs/${e.target.value}/expenses` : "/jobs/expenses")}
         >
           <option value="">Vælg job…</option>
           {jobs.map((j) => (

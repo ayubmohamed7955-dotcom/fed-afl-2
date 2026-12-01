@@ -33,6 +33,7 @@ import JobExpenses from "../pages/JobExpenses";
 </Route>
 <Route element={<ProtectedRoute role="Manager" />}>
   <Route path="/jobs/expenses" element={<JobExpenses />} />
+  <Route path="/jobs/:jobId/expenses" element={<JobExpenses />} />
 </Route>
 ```
 
@@ -41,7 +42,13 @@ Links i `components/Layout.jsx`:
 - Manager: `/jobs/expenses` ("Udgifter")
 
 ## Til del 2
-Link til udgifterne for et bestemt job: `` <Link to={`/jobs/expenses?jobId=${job.jobId}`}>Udgifter</Link> ``
+"Udgifter"-linket i Alle jobs (`/jobs/${job.jobId}/expenses`) virker med siden.
+Kræver at begge expenses-routes ovenfor er med i App.jsx.
+
+## Fælles styling
+`styles/ui.css` styler også almindelige elementer (navbar, `<section>`, formularer,
+tabeller, knapper og `className="error"`), så alle sider ser ens ud uden at
+skulle bruge ui-komponenterne.
 
 ## Hvis mapperne flyttes ind i src/
 Flyt `pages/`, `components/`, `services/`, `styles/` og `auth/` samlet. Så skal kun importen i
