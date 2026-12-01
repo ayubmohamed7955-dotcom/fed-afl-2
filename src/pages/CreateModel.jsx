@@ -7,7 +7,7 @@ const fields = [
   { name: "email", label: "Email", type: "email", required: true, max: 254 },
   { name: "password", label: "Password", type: "password", required: true, max: 60 },
   { name: "phoneNo", label: "Telefon", type: "tel", max: 12 },
-  { name: "birthDate", label: "Fødselsdato", type: "date" },
+  { name: "birthDate", label: "Fødselsdato", type: "date", required: true },
   { name: "addressLine1", label: "Adresse", max: 64 },
   { name: "addressLine2", label: "Adresse (linje 2)", max: 64 },
   { name: "zip", label: "Postnummer", max: 9 },
@@ -40,7 +40,7 @@ export default function CreateModel() {
 
     const body = {
       ...form,
-      birthDate: form.birthDate ? new Date(form.birthDate).toISOString() : null,
+      birthDate: new Date(form.birthDate).toISOString(),
     };
 
     try {
