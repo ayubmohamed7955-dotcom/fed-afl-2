@@ -5,9 +5,10 @@ import Layout from './components/Layout';
 import Login from './pages/Login';
 import CreateModel from "./pages/CreateModel";
 import CreateManager from "./pages/CreateManager";
-import JobList from './pages/JobList';
+import AllJobs from './pages/AllJobs';
 import CreateJob from "./pages/CreateJob";
-import JobDetails from "./pages/JobDetails";
+import AddModelToJob from "./pages/AddModelToJob";
+import RemoveModelFromJob from "./pages/RemoveModelFromJob";
 import JobExpenses from "./pages/JobExpenses";
 import MyJobs from "./pages/MyJobs";
 import AddExpense from "./pages/AddExpense";
@@ -27,9 +28,10 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route element={<ProtectedRoute role="Manager" />}>
-            <Route path="/jobs" element={<JobList />} />
+            <Route path="/jobs" element={<AllJobs />} />
             <Route path="/jobs/new" element={<CreateJob />} />
-            <Route path="/jobs/:id" element={<JobDetails />} />
+            <Route path="/jobs/:jobId/add-model" element={<AddModelToJob />} />
+            <Route path="/jobs/:jobId/remove-model" element={<RemoveModelFromJob />} />
             <Route path="/jobs/:id/expenses" element={<JobExpenses />} />
             <Route path="/models/new" element={<CreateModel />} />
             <Route path="/managers/new" element={<CreateManager />} />

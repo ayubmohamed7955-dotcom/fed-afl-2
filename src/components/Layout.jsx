@@ -15,7 +15,7 @@ export default function Layout() {
         <nav className="navbar">
             {user?.role === "Manager" && (
                 <>
-                    <NavLink to="/jobs">Jobs</NavLink>
+                    <NavLink to="/jobs" end>Jobs</NavLink>
                     <NavLink to="/jobs/new">Opret job</NavLink>
                     <NavLink to="/models/new">Opret model</NavLink>
                     <NavLink to="/managers/new">Opret manager</NavLink>
