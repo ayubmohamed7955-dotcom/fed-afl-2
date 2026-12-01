@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { useAuth } from "../src/auth/AuthContext";
+import { useAuth } from "/src/auth/AuthContext";
 
 export default function Layout() {
   const { user, logout } = useAuth();

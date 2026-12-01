@@ -1,4 +1,4 @@
-import { createContext, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { jwtDecode } from "jwt-decode";
 
 const AuthContext = createContext(null);
@@ -34,9 +34,20 @@ async function login(email, password) {
     });
     if (!res.ok) throw new Error("Forkert email eller password");
 
-    const data = await res.json();
-    localStorage.setItem("token", data.jwt);
-    const u = userFromToken(data.jwt);
+    // kan returnere token som ren tekst eller som JSON
+    const text = (await res.text()).trim();
+    let token = text;
+        try {
+        const data = JSON.parse(text);
+        token = typeof data === "string" ? data : data.jwt ?? data.token;
+    } catch {
+        // ikke JSON – tokenet er selve teksten
+    }
+    if (!token) throw new Error("Intet token modtaget fra serveren");
+
+    localStorage.setItem("token", token);
+    const u = userFromToken(token);
+    if (!u) throw new Error("Ugyldigt token modtaget");
     setUser(u);
     return u;
 }
